@@ -1,99 +1,128 @@
-html, body {
-	position: relative;
-	width: 100%;
-	height: 100%;
-	color: #333;
+:root {
+	--background-color-dark: #121212;
+	--text-color-dark: #ffffff;
+	--tile-background-dark: #1e1e1e;
+	--tile-hover-background-dark: #282828;
+	--button-background-dark: #333333;
+	--button-text-color-dark: #ffffff;
+
+	--background-color-light: #ffffff;
+	--text-color-light: #000000;
+	--tile-background-light: #f0f0f0;
+	--tile-hover-background-light: #e0e0e0;
+	--button-background-light: #f0f0f0;
+	--button-text-color-light: #000000;
+
+	--background-color: var(--background-color-dark);
+	--text-color: var(--text-color-dark);
+	--tile-background: var(--tile-background-dark);
+	--tile-hover-background: var(--tile-hover-background-dark);
+	--button-background: var(--button-background-dark);
+	--button-text-color: var(--button-text-color-dark);
 }
 
 body {
-	color: rgb(187, 184, 184);
-	margin: 0;
-	padding: 8px;
-	box-sizing: border-box;
+	background-color: var(--background-color);
+	color: var(--text-color);
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	margin: 0;
+	padding: 0;
+	transition: background-color 0.3s, color 0.3s;
 }
 
-a {
-	color: rgb(0,100,200);
-	text-decoration: none;
+body.light-theme {
+	--background-color: var(--background-color-light);
+	--text-color: var(--text-color-light);
+	--tile-background: var(--tile-background-light);
+	--tile-hover-background: var(--tile-hover-background-light);
+	--button-background: var(--button-background-light);
+	--button-text-color: var(--button-text-color-light);
 }
 
-a:hover {
-	text-decoration: underline;
+header {
+	display: flex;
+	justify-content: flex-end;
+	padding: 1rem;
 }
 
-a:visited {
-	color: rgb(0,80,160);
+#theme-switcher {
+	background-color: var(--button-background);
+	color: var(--button-text-color);
+	border: none;
+	padding: 0.5rem 1rem;
+	border-radius: 5px;
+	cursor: pointer;
 }
 
-label {
-	display: block;
+.grid-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 1.5rem;
+	padding: 1.5rem;
+	max-width: 1200px;
+	margin: 0 auto;
 }
 
-button, select, textarea {
-	font-family: inherit;
-	font-size: inherit;
-	-webkit-padding: 0.4em 0;
-	padding: 0.4em;
-	margin: 0 0 0.5em 0;
-	box-sizing: border-box;
-	border: 1px solid #ccc;
-	border-radius: 2px;
+.tile {
+	background-color: var(--tile-background);
+	border-radius: 10px;
+	overflow: hidden;
+	transition: transform 0.3s ease, background-color 0.3s;
+	cursor: pointer;
+	aspect-ratio: 1 / 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
 }
 
-input {
-	width: 70%;
-    padding: 12px 20px;
-    margin: 8px 0;
-    display: inline-block;
-    border: 1px solid #000;
-    border-radius: 4px;
-    box-sizing: border-box;
-	border-radius: 2px;
-	border-top-style: hidden;
-	border-right-style: hidden;
-	border-left-style: hidden;
-	border-bottom-style: hidden;
-	outline: none;
-  }
-
-input:disabled {
-	color: #ccc;
+.tile:hover {
+	background-color: var(--tile-hover-background);
+	transform: scale(1.05);
 }
 
-button {
-	color: #333;
-	background-color: #f4f4f4;
-	outline: none;
+.tile.zoomed {
+	transform: scale(1.2);
+	z-index: 10;
 }
 
-button:disabled {
-	color: #999;
+.tile img {
+	width: 80%;
+	height: auto;
+	object-fit: contain;
 }
 
-button:not(:disabled):active {
-	background-color: #ddd;
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	background-color: var(--tile-background);
+	padding: 2rem;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+	text-align: center;
 }
 
-button:focus {
-	border-color: #666;
+#overlay {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.7);
+	z-index: 999;
 }
 
-main.svelte-16wde2k.svelte-16wde2k {
-    text-align:center;
-    padding:1em;
-    max-width:240px;
-    margin:0 auto
+.button-yes {
+    background-color: #4CAF50; /* Green */
+    color: white;
 }
 
-img.svelte-16wde2k.svelte-16wde2k {
-    width:20%;
-    height:auto
+.button-no {
+    background-color: #f44336; /* Red */
+    color: white;
 }
-
-.img-small.svelte-16wde2k.svelte-16wde2k, .img-small.svelte-16wde2k img.svelte-16wde2k {
-    width:10%;
-    height:auto
-}
-
-@media(min-width: 640px){main.svelte-16wde2k.svelte-16wde2k{max-width:none}}

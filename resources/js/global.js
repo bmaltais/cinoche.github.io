@@ -25,7 +25,7 @@ if (w >= 1130) {
     // Test if this is running on a Tesla. If so show the fullscreen button when not in fullscreen only
     if (x.includes("Tesla")) {
         // Simulate an HTTP redirect:
-        //	window.location.replace("https://www.youtube.com/redirect?q=" + url + "/");
+        //	window.location.replace("https://www.youtube.com/redirect?q=' + url + '/");
         // Change image property fron none to inline so it is displayed
         //document.getElementById("agent").innerHTML = "Running in a Tesla Browser";
         //	document.getElementById("img1").style.display = "inline";
@@ -106,3 +106,24 @@ if (!(reveivedURL === 'Empty')) {
     // setting the value
     urlDefaultValue.value = decodeURIComponent(reveivedURL);
 }
+
+const themeSwitcher = document.getElementById('theme-switcher');
+
+themeSwitcher.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+});
+
+const tiles = document.querySelectorAll('.tile');
+
+tiles.forEach(tile => {
+    tile.addEventListener('click', () => {
+        // If there's an already zoomed tile, and it's not the one being clicked, unzoom it
+        const currentlyZoomed = document.querySelector('.tile.zoomed');
+        if (currentlyZoomed && currentlyZoomed !== tile) {
+            currentlyZoomed.classList.remove('zoomed');
+        }
+
+        // Toggle the zoomed class on the clicked tile
+        tile.classList.toggle('zoomed');
+    });
+});
